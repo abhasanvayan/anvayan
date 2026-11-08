@@ -2,16 +2,31 @@
   "permissions": {
     "allow": [
       "mcp__Gmail__search_threads",
+      "mcp__Gmail__get_thread",
       "mcp__Gmail__send_message",
       "mcp__Google_Drive__download_file_content",
       "mcp__Google_Drive__read_file_content",
       "mcp__Google_Calendar__list_calendars",
+      "mcp__Google_Calendar__list_events",
+      "mcp__Google_Calendar__search_events",
       "mcp__Upwork__upwork__list_accounts",
       "mcp__Upwork__upwork__get_freelancer_dashboard",
       "mcp__Upwork__upwork__get_freelancer_financials",
       "mcp__Upwork__upwork__get_messages",
       "mcp__Upwork__upwork__list_freelancer_proposals",
-      "mcp__Upwork__upwork__list_offers"
+      "mcp__Upwork__upwork__list_offers",
+      "mcp__Upwork__upwork__boost_profile",
+      "mcp__Upwork__upwork__find_jobs",
+      "mcp__Upwork__upwork__get_tool_help",
+      "Bash(pip install *)",
+      "Bash(pip3 install *)",
+      "Bash(python3 *)",
+      "Bash(python3.13 *)",
+      "Bash(mkdir *)",
+      "Bash(jq *)",
+      "Bash(base64 *)",
+      "Bash(ls *)",
+      "Bash(wc *)"
     ]
   }
 }
