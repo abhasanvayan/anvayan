@@ -164,3 +164,8 @@ body {
 [id] {
   scroll-margin-top: 96px;
 }
+
+/* Stop the page scrolling behind a modal dialog (the video pop-up). */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

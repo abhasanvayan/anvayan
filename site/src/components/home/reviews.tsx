@@ -1,99 +1,100 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Reveal, Eyebrow } from "@/components/shared";
 import { REVIEWS, TESTIMONIAL_VIDEO, type Review } from "@/lib/clients";
 
 /* ───────────────────────────────────────────
    VIDEO TESTIMONIAL
-   Click to play. The poster is a local image, so nothing is requested from
-   YouTube (and no cookies are set) until the visitor presses play.
+   A quiet chip beside the heading: small portrait plus "Watch Jon's story".
+   Pressing it opens the video in a pop-up (a native <dialog>, so Esc closes
+   it, focus stays inside while it is open and returns to the chip after).
+   The YouTube player only exists while the pop-up is open, so nothing is
+   requested from YouTube (and no cookies are set) until a visitor asks.
    ─────────────────────────────────────────── */
 function VideoTestimonial() {
-  const [playing, setPlaying] = useState(false);
-  const { youtubeId, poster, name, detail, duration } = TESTIMONIAL_VIDEO;
+  const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const { youtubeId, avatar, name, detail, duration } = TESTIMONIAL_VIDEO;
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
   return (
-    <figure className="bg-white rounded-xl p-3 md:p-4 ring-1 ring-champagne/40 shadow-[0_24px_60px_rgba(16,24,39,0.10)]">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-midnight-deep">
-        {playing ? (
-          <iframe
-            className="absolute inset-0 h-full w-full"
-            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-            title={`${name}, client testimonial`}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-          />
-        ) : (
-          <button
-            onClick={() => setPlaying(true)}
-            className="group absolute inset-0 h-full w-full cursor-pointer"
-            aria-label={`Play the video testimonial from ${name}`}
-          >
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="group flex w-full items-center gap-4 rounded-full bg-white p-2 pr-6 text-left ring-1 ring-champagne/50 transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(16,24,39,0.12)] hover:ring-champagne focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-ink md:w-auto"
+      >
+        <span className="relative block h-[60px] w-[60px] shrink-0">
+          <span className="absolute inset-0 block overflow-hidden rounded-full bg-mist ring-2 ring-champagne">
             <Image
-              src={poster}
+              src={avatar}
               alt=""
               fill
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              sizes="60px"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            {/* brand grade: deep navy rising from the bottom and in from the right */}
-            <span
-              aria-hidden="true"
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(to top, rgba(16,24,39,0.82) 0%, rgba(16,24,39,0.12) 46%, transparent 68%), linear-gradient(to left, rgba(16,24,39,0.62) 0%, transparent 58%)",
-              }}
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 ring-1 ring-inset ring-champagne/40"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-midnight-deep/80 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-champagne ring-1 ring-champagne/40 backdrop-blur-sm"
-            >
-              <span className="h-1.5 w-1.5 rotate-45 bg-champagne" />
-              Client story
-            </span>
-            {/* play button: dead centre, like any video */}
-            <span
-              aria-hidden="true"
-              className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center md:h-24 md:w-24"
-            >
-              <span className="absolute inset-0 rounded-full bg-champagne/50 animate-ping motion-reduce:animate-none [animation-duration:2.8s]" />
-              <span className="relative flex h-full w-full items-center justify-center rounded-full bg-champagne text-midnight shadow-[0_10px_40px_rgba(0,0,0,0.4)] ring-4 ring-ivory/60 transition-transform duration-300 group-hover:scale-110">
-                <svg viewBox="0 0 24 24" className="ml-1 h-8 w-8" fill="currentColor">
-                  <path d="M8 5.5v13l11-6.5z" />
-                </svg>
-              </span>
-            </span>
-            <span
-              aria-hidden="true"
-              className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-midnight-deep/80 px-3.5 py-1.5 text-[12px] text-ivory ring-1 ring-champagne/40 backdrop-blur-sm"
-            >
-              Watch
-              <span className="text-champagne">·</span>
-              {duration}
-            </span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-midnight ring-2 ring-white"
+          >
+            <svg viewBox="0 0 24 24" className="ml-px h-2.5 w-2.5 text-champagne" fill="currentColor">
+              <path d="M8 5.5v13l11-6.5z" />
+            </svg>
+          </span>
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[15px] font-medium text-midnight">
+            Watch {name}&apos;s story
+          </span>
+          <span className="block text-[12px] text-muted">
+            {duration} &middot; {detail}
+          </span>
+        </span>
+      </button>
+
+      <dialog
+        ref={dialogRef}
+        aria-label={`${name}, client testimonial video`}
+        onClose={() => setOpen(false)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setOpen(false);
+        }}
+        className="m-auto w-[min(920px,calc(100vw-32px))] max-w-none border-0 bg-transparent p-0 text-ivory backdrop:bg-midnight-deep/85 backdrop:backdrop-blur-sm"
+      >
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <p className="text-[13px] text-ivory/75">
+            {name} &middot; {detail}
+          </p>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="shrink-0 rounded-full px-4 py-1.5 text-[12px] font-medium uppercase tracking-[0.16em] text-ivory ring-1 ring-champagne/50 transition-colors hover:ring-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
+          >
+            Close
           </button>
-        )}
-      </div>
-      <figcaption className="flex items-center justify-between gap-4 px-2 pb-1 pt-4">
-        <div>
-          <p className="text-[15px] font-medium text-midnight">{name}</p>
-          <p className="text-[12px] text-muted">{detail}</p>
         </div>
-        <p
-          className="text-gold-ink tracking-[0.2em] text-[13px]"
-          role="img"
-          aria-label="5 out of 5 stars"
-        >
-          ★★★★★
-        </p>
-      </figcaption>
-    </figure>
+        <div className="relative aspect-video overflow-hidden rounded-xl bg-midnight-deep ring-1 ring-champagne/50">
+          {open && (
+            <iframe
+              className="absolute inset-0 h-full w-full"
+              src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+              title={`${name}, client testimonial`}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+            />
+          )}
+        </div>
+      </dialog>
+    </>
   );
 }
 
@@ -131,10 +132,9 @@ function ReviewCard({ review }: { review: Review }) {
 
 /* ───────────────────────────────────────────
    REVIEWS
-   One video, then written reviews, quoted word for word
+   Written reviews, quoted word for word, plus the video chip beside the heading
    ─────────────────────────────────────────── */
 export function Reviews() {
-  const [first, ...rest] = REVIEWS;
   return (
     <section
       id="reviews"
@@ -143,7 +143,7 @@ export function Reviews() {
       aria-labelledby="reviews-title"
     >
       <div className="container-wide">
-        <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="mb-12 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <Reveal>
               <Eyebrow className="mb-4">What clients say</Eyebrow>
@@ -160,26 +160,17 @@ export function Reviews() {
               </h2>
             </Reveal>
           </div>
+          <Reveal delay={0.2} className="md:max-w-[480px]">
+            <VideoTestimonial />
+          </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="flex flex-col gap-6">
-            <Reveal>
-              <VideoTestimonial />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {REVIEWS.map((review, i) => (
+            <Reveal key={review.quote} delay={0.1 + i * 0.1} className="h-full">
+              <ReviewCard review={review} />
             </Reveal>
-            {first && (
-              <Reveal delay={0.1} className="flex-1">
-                <ReviewCard review={first} />
-              </Reveal>
-            )}
-          </div>
-          <div className="flex flex-col gap-6">
-            {rest.map((review, i) => (
-              <Reveal key={review.quote} delay={0.1 + i * 0.1} className="flex-1">
-                <ReviewCard review={review} />
-              </Reveal>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>

@@ -110,12 +110,13 @@ export const PROOF_STATS: { value: string; label: string; who: string }[] = [
 
 /* ─────────────── Video testimonial ─────────────── */
 
-// Unlisted YouTube video supplied by the owner. The poster is a frame from
-// the original mp4. Nothing loads from YouTube until someone presses play.
+// Unlisted YouTube video supplied by the owner. The avatar is a 240px crop of
+// a frame from the original mp4 (head and hood). It shows in the small
+// "Watch Jon's story" chip. Nothing loads from YouTube until someone opens it.
 // NEEDS from owner: Jon's surname, company and role, plus OK to publish.
 export const TESTIMONIAL_VIDEO = {
   youtubeId: "nbeFW7Sw-hw",
-  poster: "/testimonials/jon-poster.jpg",
+  avatar: "/testimonials/jon-avatar.jpg",
   name: "Jon",
   // Owner's description (4 Nov 2026). Company name still to come.
   detail: "Owns a car garage CRM automation business",

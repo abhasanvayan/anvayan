@@ -37,7 +37,7 @@ export default function PrivacyPage() {
               </LegalLink>{" "}
               covers that.
             </>,
-            "The testimonial video on the homepage only loads from YouTube after you press play. YouTube may set its own cookies at that point.",
+            "The testimonial video on the homepage only loads from YouTube after you choose to watch it. YouTube may set its own cookies at that point.",
           ],
         },
         {
