@@ -23,7 +23,7 @@ src/
 │   ├── layout.tsx        # Root layout (fonts, metadata, skip link, reduced-motion provider)
 │   ├── robots.ts         # robots.txt (static)
 │   ├── sitemap.ts        # sitemap.xml (static)
-│   ├── opengraph-image.png / twitter-image.png  # DRAFT share image (type-only), pending approval
+│   ├── opengraph-image.png / twitter-image.png  # DRAFT share image (type-only, outcome-led headline), pending approval
 │   ├── globals.css       # Design tokens (@theme inline), animations
 │   ├── page.tsx          # Homepage (server component) that composes src/components/home/*
 │   ├── contact/page.tsx  # Contact page with Calendly embed
@@ -101,7 +101,7 @@ Source of truth: Abhas's "anti-AI writing style" voice guide (Nov 2026). Spirit 
 - Every section after the hero now echoes the same outcomes (leads, revenue, time back). Footer tagline: "Your AI growth partner for more revenue and more time back." Final CTA: "Tell us what you want more of." Contact H1: "Let's talk about where you want to grow." Approach copy talks about leads going cold and where the team's time goes.
 - Each product card carries a small "Goal: ..." chip (`goal` in PRODUCTS, clients.ts): more time back / more enquiries booked as jobs / more placements and clients. These are goals, never results. Keep that wording.
 - "Automation" is no longer used in visible copy except the review quote in clients.ts (word for word, do not edit) and the old ?words=segments / jobs hero sets.
-- Still to do when approved: the share image (opengraph-image.png, twitter-image.png) still says "Automation that does the chasing."
+- Share image (Dec 2026, redone to match): src/app/opengraph-image.png and twitter-image.png are the same 1200x630 file. Ivory background with the soft gold glow, eyebrow "AI for sales and operations", headline "Your AI growth partner for more revenue and more time back." (Instrument Serif 104px, the two outcome phrases in champagne), mark + wordmark bottom left, anvayan.com bottom right, 6px champagne bar. Rendered from HTML with the site fonts at 2x and downsampled. Still a draft until Abhas approves it.
 
 ## Hero dynamic element
 - Positioning (Dec 2026, owner instruction after comparing with leftclick.ai): the hero sells what any business wants (leads, revenue, time back), not the method. H1 is "Your AI growth partner for [more leads | more revenue | more time back | less admin]." Eyebrow "AI for sales and operations". Sub names the two outcomes plainly, then the stay-on model. Trust line "If we can't help, we'll say so."
