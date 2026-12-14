@@ -167,31 +167,12 @@ body {
   animation: logo-spin 5s linear infinite;
 }
 
-/* The logo A is deliberately NOT in this list: the owner wants it turning on
-   every phone and screen, including ones with "Reduce Motion" switched on. It
-   is a single small letter turning in place, with no travel across the page. */
+/* Only the call-to-action glow follows the "reduce motion" setting. The logo A,
+   the hero words (and their shimmer and caret) and the client ticker keep
+   moving on every phone and screen (owner instruction, Dec 2026). */
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track,
-  .shimmer-gold,
-  .shimmer-text,
-  .hero-caret,
   .cta-glow {
     animation: none !important;
-  }
-}
-/* Reduce motion: show every client name, still, instead of a cropped strip */
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    min-width: 0;
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 14px;
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-  .marquee-dup,
-  .marquee-pause {
-    display: none;
   }
 }
 

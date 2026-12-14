@@ -13,8 +13,8 @@ import { CLIENT_NAMES, INDUSTRIES, PROOF_STATS } from "@/lib/clients";
    - Hover-to-pause is CSS only and only on devices that really hover
      (mouse or trackpad). Phones fire mouse events on a tap and never send the
      matching "mouse left", which used to leave the ticker frozen.
-   - With "reduce motion" on, the names stop scrolling and wrap into a still
-     row, so every name is still visible.
+   - It keeps scrolling whatever the visitor's "reduce motion" setting says
+     (owner instruction, Dec 2026); the pause button is the way to stop it.
    ─────────────────────────────────────────── */
 export function ClientTicker() {
   // null = automatic (hover pauses on mouse devices). Once the visitor presses

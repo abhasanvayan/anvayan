@@ -8,7 +8,6 @@ import {
 } from "react";
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
@@ -98,8 +97,9 @@ function setParam(name: string, value: string) {
   window.dispatchEvent(new Event("heroparams"));
 }
 
-/* Steps through the words on a timer. Stays on the first word if the visitor
-   prefers reduced motion. */
+/* Steps through the words on a timer. It keeps going whatever the visitor's
+   "reduce motion" setting says (owner instruction, Dec 2026: the hero words
+   must move on every phone). */
 function useCycle(length: number, ms: number, active: boolean) {
   const [index, setIndex] = useState(0);
   useEffect(() => {
@@ -298,7 +298,6 @@ function HeroOptionsPicker({
    ─────────────────────────────────────────── */
 export function Hero() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -355,11 +354,7 @@ export function Hero() {
           className="font-display font-normal text-midnight leading-[0.98] tracking-[-0.035em] mx-auto max-w-[1040px] text-balance"
           style={{ fontSize: "clamp(2.4rem, 6.4vw, 5.8rem)" }}
         >
-          <HeroHeadline
-            style={style}
-            wordSet={wordSet}
-            animate={!reduceMotion}
-          />
+          <HeroHeadline style={style} wordSet={wordSet} animate />
         </motion.h1>
 
         <motion.p
