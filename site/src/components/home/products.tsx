@@ -103,7 +103,7 @@ export function Products() {
                     )}
                     <a
                       href="#contact"
-                      className="mt-5 inline-flex items-center gap-3 border-b border-champagne pb-1 text-[12px] text-midnight transition-colors hover:border-gold-ink hover:text-gold-ink"
+                      className="relative mt-5 inline-flex items-center gap-3 border-b border-champagne pb-1 text-[12px] text-midnight transition-colors hover:border-gold-ink hover:text-gold-ink after:absolute after:inset-x-0 after:-inset-y-3 after:content-['']"
                     >
                       Discuss this system
                       <ArrowUpRight className="h-3 w-3 text-gold-ink" />

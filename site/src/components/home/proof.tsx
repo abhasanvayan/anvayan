@@ -7,10 +7,20 @@ import { CLIENT_NAMES, INDUSTRIES, PROOF_STATS } from "@/lib/clients";
 /* ───────────────────────────────────────────
    CLIENT TICKER
    Names of businesses we have worked with, scrolling.
-   Pause button for anyone who needs it (WCAG 2.2.2).
+   - Pause button for anyone who needs it (WCAG 2.2.2). It uses
+     animation-play-state, so the names stay where they are and carry on from
+     the same spot, instead of jumping back to the start.
+   - Hover-to-pause is CSS only and only on devices that really hover
+     (mouse or trackpad). Phones fire mouse events on a tap and never send the
+     matching "mouse left", which used to leave the ticker frozen.
+   - With "reduce motion" on, the names stop scrolling and wrap into a still
+     row, so every name is still visible.
    ─────────────────────────────────────────── */
 export function ClientTicker() {
-  const [paused, setPaused] = useState(false);
+  // null = automatic (hover pauses on mouse devices). Once the visitor presses
+  // the button, their choice wins over hover: "paused" holds, "running" runs.
+  const [manual, setManual] = useState<null | "paused" | "running">(null);
+  const paused = manual === "paused";
   return (
     <section
       aria-label="Businesses we have worked with"
@@ -29,19 +39,17 @@ export function ClientTicker() {
             }}
           />
         </p>
-        <div className="relative flex-1 overflow-hidden">
+        <div className="marquee-wrap relative flex-1 overflow-hidden">
           <div
             className="marquee-track flex min-w-max gap-14 py-5 md:py-7"
-            style={{
-              animation: paused ? "none" : "marquee 50s linear infinite",
-            }}
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
+            style={manual ? { animationPlayState: manual } : undefined}
           >
             {[...CLIENT_NAMES, ...CLIENT_NAMES].map((name, i) => (
               <span
                 key={i}
-                className="flex items-center gap-14"
+                className={`flex items-center gap-14 ${
+                  i >= CLIENT_NAMES.length ? "marquee-dup" : ""
+                }`}
                 aria-hidden={i >= CLIENT_NAMES.length ? true : undefined}
               >
                 <span className="font-display text-[26px] md:text-[32px] leading-none tracking-[-0.02em] text-midnight whitespace-nowrap">
@@ -54,8 +62,8 @@ export function ClientTicker() {
             ))}
           </div>
           <button
-            onClick={() => setPaused(!paused)}
-            className="absolute right-0 top-0 bottom-0 z-10 flex items-center pl-14 pr-5 text-[10px] text-muted hover:text-midnight transition-colors"
+            onClick={() => setManual(paused ? "running" : "paused")}
+            className="marquee-pause absolute right-0 top-0 bottom-0 z-10 flex items-center pl-14 pr-5 text-[10px] text-muted hover:text-midnight transition-colors"
             style={{
               background:
                 "linear-gradient(to left, var(--color-mist) 62%, transparent)",

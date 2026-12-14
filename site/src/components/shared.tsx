@@ -88,7 +88,7 @@ export function BrandMark({ className = "w-8 h-8" }: { className?: string }) {
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`font-display text-[22px] uppercase tracking-[0.14em] [-webkit-text-stroke:0.55px_currentColor] ${className}`}
+      className={`whitespace-nowrap font-display text-[22px] uppercase tracking-[0.14em] [-webkit-text-stroke:0.55px_currentColor] ${className}`}
     >
       Anv
       <span className="logo-a-spin text-[1.2em] leading-none text-champagne">
@@ -174,7 +174,7 @@ export function PrimaryCta({
       href={BOOKING_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-4 bg-midnight text-ivory font-medium rounded-full ring-1 ring-champagne/60 hover:ring-champagne hover:bg-midnight-deep transition-all duration-300 hover:shadow-[0_8px_32px_rgba(24,33,57,0.3)] ${sizing} ${className}`}
+      className={`group inline-flex items-center gap-4 whitespace-nowrap bg-midnight text-ivory font-medium rounded-full ring-1 ring-champagne/60 hover:ring-champagne hover:bg-midnight-deep transition-all duration-300 hover:shadow-[0_8px_32px_rgba(24,33,57,0.3)] ${sizing} ${className}`}
     >
       {children}
       <ArrowUpRight className="w-4 h-4 text-champagne transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -199,6 +199,15 @@ const NAV_ITEMS = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
@@ -228,12 +237,12 @@ export function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-9" aria-label="Primary">
+        <nav className="hidden lg:flex items-center gap-9" aria-label="Primary">
           {NAV_ITEMS.map(({ label, href }) => (
             <Link
               key={href}
               href={href}
-              className="text-[13px] text-midnight/70 hover:text-champagne transition-colors duration-300"
+              className="whitespace-nowrap py-3 text-[13px] text-midnight/70 hover:text-champagne transition-colors duration-300"
             >
               {label}
             </Link>
@@ -241,13 +250,13 @@ export function Header() {
         </nav>
 
         {/* CTA */}
-        <PrimaryCta className="max-md:hidden px-6! py-3! gap-3!">
+        <PrimaryCta className="max-lg:hidden px-6! py-3! gap-3!">
           Book a call
         </PrimaryCta>
 
         {/* Mobile menu toggle */}
         <button
-          className="md:hidden text-midnight text-xl"
+          className="lg:hidden -mr-2.5 flex h-11 w-11 items-center justify-center text-xl text-midnight"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
@@ -261,19 +270,19 @@ export function Header() {
         <motion.nav
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden absolute top-[76px] left-4 right-4 bg-white rounded-2xl border border-soft-grey shadow-[0_20px_60px_rgba(24,33,57,0.12)] p-6 flex flex-col gap-5"
+          className="lg:hidden absolute top-[76px] md:top-[88px] left-4 right-4 md:left-auto md:w-[360px] md:right-6 bg-white rounded-2xl border border-soft-grey shadow-[0_20px_60px_rgba(24,33,57,0.12)] p-4 flex flex-col gap-0.5"
         >
           {NAV_ITEMS.map(({ label, href }) => (
             <Link
               key={href}
               href={href}
               onClick={() => setMenuOpen(false)}
-              className="text-[15px] text-midnight/80 hover:text-champagne"
+              className="block rounded-lg px-2 py-3 text-[15px] text-midnight/80 hover:text-champagne"
             >
               {label}
             </Link>
           ))}
-          <PrimaryCta className="justify-center">Book a call</PrimaryCta>
+          <PrimaryCta className="mt-3 justify-center">Book a call</PrimaryCta>
         </motion.nav>
       )}
     </header>
@@ -303,7 +312,7 @@ export function Footer() {
           </div>
           <nav className="flex flex-wrap gap-6 md:gap-9 text-[12px] text-ivory/60">
             {NAV_ITEMS.map(({ label, href }) => (
-              <Link key={href} href={href} className="hover:text-champagne transition-colors">
+              <Link key={href} href={href} className="relative hover:text-champagne transition-colors after:absolute after:-inset-x-1.5 after:-inset-y-3 after:content-['']">
                 {label}
               </Link>
             ))}
@@ -312,8 +321,8 @@ export function Footer() {
         <div className="border-t border-champagne/20 pt-6 flex flex-col md:flex-row justify-between gap-4 text-[11px] text-ivory/50">
           <span>© {new Date().getFullYear()} Anvayan. All rights reserved.</span>
           <span className="flex flex-wrap gap-x-4 gap-y-1">
-            <Link href="/privacy" className="hover:text-champagne transition-colors">Privacy policy</Link>
-            <Link href="/terms" className="hover:text-champagne transition-colors">Terms of service</Link>
+            <Link href="/privacy" className="relative hover:text-champagne transition-colors after:absolute after:-inset-x-1.5 after:-inset-y-3 after:content-['']">Privacy policy</Link>
+            <Link href="/terms" className="relative hover:text-champagne transition-colors after:absolute after:-inset-x-1.5 after:-inset-y-3 after:content-['']">Terms of service</Link>
           </span>
         </div>
         <div className="mt-4 text-[11px] text-ivory/50">

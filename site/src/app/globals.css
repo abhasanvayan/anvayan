@@ -138,6 +138,16 @@ body {
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }
+.marquee-track {
+  animation: marquee 50s linear infinite;
+}
+/* Hover-to-pause only where a real pointer can hover. Touch screens never
+   match this, so a tap can no longer leave the ticker stuck. */
+@media (hover: hover) and (pointer: fine) {
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
 
 /* Logo: the gold A in the wordmark spins around its vertical axis, one full
    turn every 5 seconds at a constant speed. 0 and 360 degrees look identical,
@@ -167,6 +177,22 @@ body {
     animation: none !important;
   }
 }
+/* Reduce motion: show every client name, still, instead of a cropped strip */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 14px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .marquee-dup,
+  .marquee-pause {
+    display: none;
+  }
+}
+
 
 /* Gold hairline: a 1px champagne line that fades out at both ends */
 .gold-hairline {

@@ -102,7 +102,7 @@ export function Team() {
                     <p className="font-display text-[30px] leading-none tracking-[-0.02em] text-midnight">
                       {founder.name}
                     </p>
-                    <p className="mt-2 text-[10.5px] font-medium uppercase leading-[1.5] tracking-[0.16em] text-gold-ink">
+                    <p className="mt-2 text-[11px] font-medium uppercase leading-[1.5] tracking-[0.16em] text-gold-ink">
                       {founder.title}
                     </p>
                   </div>

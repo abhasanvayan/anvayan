@@ -132,7 +132,7 @@ function CaseCard({
           </div>
           <a
             href="#contact"
-            className={`text-[12px] border-b pb-1 inline-flex items-center gap-3 self-start transition-colors ${
+            className={`relative text-[12px] border-b pb-1 inline-flex items-center gap-3 self-start transition-colors after:absolute after:inset-x-0 after:-inset-y-3 after:content-[''] ${
               tone === "dark"
                 ? "text-champagne/80 border-champagne/30 hover:text-champagne hover:border-champagne/60"
                 : "text-muted border-champagne hover:text-midnight hover:border-gold-ink"
@@ -180,7 +180,7 @@ function JGVisual() {
             <span className="text-[13px] font-semibold text-midnight whitespace-nowrap">
               {pill.label}
             </span>
-            <span className="ml-auto text-[10px] text-muted">{pill.step}</span>
+            <span className="ml-auto text-[11px] text-muted">{pill.step}</span>
           </motion.div>
         ))}
       </div>
@@ -206,7 +206,7 @@ function FeatherbankVisual() {
             transition={{ delay: 0.2 + i * 0.1, duration: 0.4 }}
             className="h-[52px] rounded-lg bg-white flex items-center gap-3 px-4 shadow-[0_10px_28px_rgba(10,20,48,0.06)]"
           >
-            <span className="w-7 h-7 rounded-full bg-champagne/20 flex items-center justify-center text-[10px] text-gold-ink font-semibold">
+            <span className="w-7 h-7 rounded-full bg-champagne/20 flex items-center justify-center text-[11px] text-gold-ink font-semibold">
               {item.initial}
             </span>
             <span className="text-[13px] text-midnight font-medium flex-1">
@@ -271,7 +271,7 @@ function CertusVisual() {
               {step.label}
             </span>
             <span
-              className={`text-[10px] font-medium tracking-wide uppercase ${
+              className={`text-[11px] font-medium tracking-wide uppercase ${
                 step.state === "done"
                   ? "text-muted"
                   : step.state === "active"
@@ -317,7 +317,7 @@ export function CaseStudies() {
           <Reveal delay={0.2}>
             <a
               href="#contact"
-              className="text-[12px] text-muted border-b border-champagne pb-1.5 inline-flex items-center gap-4 hover:text-midnight hover:border-gold-ink transition-colors"
+              className="relative text-[12px] text-muted border-b border-champagne pb-1.5 inline-flex items-center gap-4 hover:text-midnight hover:border-gold-ink transition-colors after:absolute after:inset-x-0 after:-inset-y-3 after:content-['']"
             >
               Want something like this?
               <ArrowUpRight className="w-3 h-3 text-gold-ink" />
