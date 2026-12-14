@@ -167,8 +167,10 @@ body {
   animation: logo-spin 5s linear infinite;
 }
 
+/* The logo A is deliberately NOT in this list: the owner wants it turning on
+   every phone and screen, including ones with "Reduce Motion" switched on. It
+   is a single small letter turning in place, with no travel across the page. */
 @media (prefers-reduced-motion: reduce) {
-  .logo-a-spin,
   .marquee-track,
   .shimmer-gold,
   .shimmer-text,
