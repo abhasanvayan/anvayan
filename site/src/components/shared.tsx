@@ -84,12 +84,26 @@ export function BrandMark({ className = "w-8 h-8" }: { className?: string }) {
    4th of 7 letters) is champagne gold and 20% larger. leading-none on it
    keeps the larger letter from growing the line, so the header height holds.
    ─────────────────────────────────────────── */
-export function Wordmark({ className = "" }: { className?: string }) {
+export function Wordmark({
+  className = "",
+  spin = false,
+}: {
+  className?: string;
+  /* The gold A flips every few seconds (see .logo-a-spin in globals.css).
+     Header only, so the footer's copy stays still when both are on screen. */
+  spin?: boolean;
+}) {
   return (
     <span
       className={`font-display text-[22px] uppercase tracking-[0.14em] [-webkit-text-stroke:0.55px_currentColor] ${className}`}
     >
-      Anv<span className="text-[1.2em] leading-none text-champagne">a</span>yan
+      Anv
+      <span
+        className={`text-[1.2em] leading-none text-champagne ${spin ? "logo-a-spin" : ""}`}
+      >
+        a
+      </span>
+      yan
     </span>
   );
 }
@@ -219,7 +233,7 @@ export function Header() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
           <BrandMark className="w-8 h-8 text-midnight" />
-          <Wordmark className="text-midnight" />
+          <Wordmark className="text-midnight" spin />
         </Link>
 
         {/* Desktop nav */}
