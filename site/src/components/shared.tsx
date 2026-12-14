@@ -77,6 +77,22 @@ export function BrandMark({ className = "w-8 h-8" }: { className?: string }) {
 }
 
 /* ───────────────────────────────────────────
+   WORDMARK
+   "ANVAYAN" in the display serif, all caps, a little heavier than the font's
+   single regular weight (a 0.55px outline in the text colour thickens the
+   strokes evenly, so there is no second font to load).
+   ─────────────────────────────────────────── */
+export function Wordmark({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`font-display text-[22px] uppercase tracking-[0.14em] [-webkit-text-stroke:0.55px_currentColor] ${className}`}
+    >
+      Anvayan
+    </span>
+  );
+}
+
+/* ───────────────────────────────────────────
    ARROW ICON
    ─────────────────────────────────────────── */
 export function ArrowUpRight({ className = "w-4 h-4" }: { className?: string }) {
@@ -201,9 +217,7 @@ export function Header() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
           <BrandMark className="w-8 h-8 text-midnight" />
-          <span className="font-display text-[22px] tracking-[-0.04em] text-midnight">
-            Anvayan
-          </span>
+          <Wordmark className="text-midnight" />
         </Link>
 
         {/* Desktop nav */}
@@ -274,9 +288,7 @@ export function Footer() {
           <div>
             <Link href="/" className="flex items-center gap-3">
               <BrandMark className="w-7 h-7 text-ivory" />
-              <span className="font-display text-[22px] text-ivory">
-                Anvayan
-              </span>
+              <Wordmark className="text-ivory" />
             </Link>
             <p className="text-[12px] text-ivory/55 mt-4 max-w-[280px]">
               Your AI growth partner for more revenue and more time back.

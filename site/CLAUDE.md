@@ -54,6 +54,7 @@ public/brand/             # Logo master files (SVG + 1024px PNG): -midnight (lig
 - **Next.js 16 has breaking changes** — always check `node_modules/next/dist/docs/` before using unfamiliar APIs
 - `LayoutProps<"/">` type is the Next.js 16 convention for root layout props
 - The Calendly widget loads via external script on the contact page — it won't render in static screenshots but works live
+- Wordmark (Dec 2026, owner instruction): "ANVAYAN" in all caps, Instrument Serif, tracking 0.14em, with a 0.55px text-stroke in the text colour to make it a little heavier (the font only has one weight). It lives in the `Wordmark` component in shared.tsx and is used by the Header and Footer; the share image uses the same style. Change it in one place.
 - Logo: hub-and-spoke mark supplied by Abhas (cyan on black). Redrawn as a clean vector (91% pixel match to the original). BrandMark in shared.tsx draws in currentColor: text-midnight on light, text-ivory on dark. Original cyan only reads on dark (1.8:1 on ivory)
 - Anvayan is India-based and not a UK company. Do NOT claim a London/UK base anywhere; location copy is neutral ("Remote-first"). Privacy/Terms are deliberately light and jurisdiction-neutral (no governing-law clause yet)
 - Calendly: event "15 min audit" (slug 15-min-system-audit). Custom embed colours need a paid Calendly plan, so the colour params are ignored until upgraded. Calendly's own cookie banner is left visible
