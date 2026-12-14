@@ -11,6 +11,12 @@ import { MotionConfig, motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { BOOKING_URL } from "@/lib/site";
 
+/* How far into the screen a block must be before it animates in. Only the
+   bottom edge is pulled in by 80px. The left and right edges must stay put: a
+   narrow card that starts off to the side (a slide-in) would otherwise sit
+   outside the trigger zone on small phones and never appear. */
+const VIEW_MARGIN = "0px 0px -80px 0px";
+
 /* ───────────────────────────────────────────
    SCROLL-REVEAL WRAPPER
    Subtle fade + translate, one element at a time
@@ -27,7 +33,7 @@ export function Reveal({
   direction?: "up" | "left" | "right" | "none";
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const isInView = useInView(ref, { once: true, margin: VIEW_MARGIN });
 
   const initial: Record<string, number> = { opacity: 0 };
   if (direction === "up") initial.y = 32;
@@ -74,7 +80,7 @@ export function SlideIn({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: VIEW_MARGIN });
   // Every pose names x and y, so a card whose direction changes (the middle
   // product card, once the screen is known) does not keep the old offset.
   const hidden =

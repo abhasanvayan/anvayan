@@ -6,6 +6,7 @@ import { CaseStudies } from "@/components/home/work";
 import { Products } from "@/components/home/products";
 import { Approach } from "@/components/home/approach";
 import { Team } from "@/components/home/team";
+import { Certified } from "@/components/home/certified";
 import { FinalCTA } from "@/components/home/final-cta";
 
 /* Page order, built for a senior buyer who decides in a few seconds:
@@ -13,7 +14,7 @@ import { FinalCTA } from "@/components/home/final-cta";
    2. proof at once: client names, numbers, industries, reviews
    3. the work behind the proof (case studies)
    4. what you can buy (three products)
-   5. how we work, who you work with, next step */
+   5. how we work, who you work with and their certifications, next step */
 export default function HomePage() {
   return (
     <>
@@ -27,6 +28,7 @@ export default function HomePage() {
         <Products />
         <Approach />
         <Team />
+        <Certified />
         <FinalCTA />
       </main>
       <Footer />
