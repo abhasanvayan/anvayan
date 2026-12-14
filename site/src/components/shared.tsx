@@ -1,7 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useInView } from "framer-motion";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
+import { MotionConfig, motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { BOOKING_URL } from "@/lib/site";
 
@@ -42,6 +48,70 @@ export function Reveal({
     >
       {children}
     </motion.div>
+  );
+}
+
+/* ───────────────────────────────────────────
+   SLIDE-IN WRAPPER (cards)
+   A card slides in from the left, the right or below as it scrolls into view.
+   It plays on every phone and screen, including ones with "reduce motion"
+   switched on (owner instruction, Dec 2026), so it carries its own
+   MotionConfig that overrides the site-wide setting. The section holding the
+   cards needs overflow-x-clip, because the hidden pose sits off to the side
+   and would otherwise let the page wobble sideways on phones.
+   ─────────────────────────────────────────── */
+export function SlideIn({
+  children,
+  from = "left",
+  delay = 0,
+  distance = 80,
+  className = "",
+}: {
+  children: ReactNode;
+  from?: "left" | "right" | "up";
+  delay?: number;
+  distance?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  // Every pose names x and y, so a card whose direction changes (the middle
+  // product card, once the screen is known) does not keep the old offset.
+  const hidden =
+    from === "up"
+      ? { opacity: 0, x: 0, y: 56, scale: 0.97 }
+      : {
+          opacity: 0,
+          x: from === "left" ? -distance : distance,
+          y: 0,
+          scale: 0.97,
+        };
+  return (
+    <MotionConfig reducedMotion="never">
+      <motion.div
+        ref={ref}
+        initial={hidden}
+        animate={inView ? { opacity: 1, x: 0, y: 0, scale: 1 } : hidden}
+        transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    </MotionConfig>
+  );
+}
+
+/* True when the screen matches the media query. False on the server and for
+   the first paint, then follows the screen. */
+export function useMediaQuery(query: string) {
+  return useSyncExternalStore(
+    (notify) => {
+      const list = window.matchMedia(query);
+      list.addEventListener("change", notify);
+      return () => list.removeEventListener("change", notify);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
   );
 }
 

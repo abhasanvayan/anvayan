@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Reveal, Eyebrow } from "@/components/shared";
+import { Reveal, SlideIn, Eyebrow } from "@/components/shared";
 import { FOUNDERS } from "@/lib/clients";
 
 /* ───────────────────────────────────────────
@@ -57,7 +57,12 @@ export function Team() {
 
         <div className="mx-auto grid max-w-[760px] grid-cols-1 gap-y-10 sm:grid-cols-2 sm:items-start sm:gap-x-12 sm:gap-y-14">
           {FOUNDERS.map((founder, i) => (
-            <Reveal key={founder.name} delay={i * 0.12}>
+            <SlideIn
+              key={founder.name}
+              from={i === 0 ? "left" : "right"}
+              delay={i * 0.12}
+              distance={72}
+            >
               <figure className="group flex items-center gap-5 sm:block">
                 <div className="relative w-[132px] shrink-0 pb-3 pr-3 sm:w-auto sm:pb-4 sm:pr-4">
                   {/* offset gold frame */}
@@ -115,7 +120,7 @@ export function Team() {
                   </p>
                 </figcaption>
               </figure>
-            </Reveal>
+            </SlideIn>
           ))}
         </div>
       </div>

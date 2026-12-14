@@ -1,6 +1,12 @@
 "use client";
 
-import { Reveal, Eyebrow, ArrowUpRight } from "@/components/shared";
+import {
+  Reveal,
+  SlideIn,
+  Eyebrow,
+  ArrowUpRight,
+  useMediaQuery,
+} from "@/components/shared";
 import { PRODUCTS } from "@/lib/clients";
 
 /* ───────────────────────────────────────────
@@ -8,10 +14,13 @@ import { PRODUCTS } from "@/lib/clients";
    Three specialised systems, one card each
    ─────────────────────────────────────────── */
 export function Products() {
+  // Three across: the outer cards slide in from their sides and the middle one
+  // rises. Stacked (phones, tablets): they take turns from the left and right.
+  const threeAcross = useMediaQuery("(min-width: 1024px)");
   return (
     <section
       id="products"
-      className="bg-mist"
+      className="bg-mist overflow-x-clip"
       style={{ padding: "clamp(80px, 9vw, 140px) 0" }}
       aria-labelledby="products-title"
     >
@@ -45,7 +54,18 @@ export function Products() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {PRODUCTS.map((product, i) => (
-            <Reveal key={product.name} delay={i * 0.1} className="h-full">
+            <SlideIn
+              key={product.name}
+              from={
+                threeAcross
+                  ? (["left", "up", "right"] as const)[i]
+                  : i % 2 === 0
+                    ? "left"
+                    : "right"
+              }
+              delay={i * 0.12}
+              className="h-full"
+            >
               <article className="relative flex h-full flex-col rounded-xl bg-white p-8 md:p-9 ring-1 ring-champagne/40 shadow-[0_20px_60px_rgba(16,24,39,0.06)]">
                 <span
                   aria-hidden="true"
@@ -111,7 +131,7 @@ export function Products() {
                   </div>
                 </div>
               </article>
-            </Reveal>
+            </SlideIn>
           ))}
         </div>
       </div>

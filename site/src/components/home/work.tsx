@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { Reveal, ArrowUpRight, Eyebrow } from "@/components/shared";
+import { Reveal, SlideIn, ArrowUpRight, Eyebrow } from "@/components/shared";
 import { CLIENTS, type Client, type Stat } from "@/lib/clients";
 
 /* ───────────────────────────────────────────
@@ -98,7 +98,8 @@ function CaseCard({
         ? "bg-midnight ring-champagne/25 shadow-[0_24px_80px_rgba(16,24,39,0.25)]"
         : "bg-mist ring-champagne/40";
   return (
-    <Reveal>
+    /* Cards take turns sliding in from the left and the right. */
+    <SlideIn from={index % 2 === 0 ? "left" : "right"} distance={96}>
       <article
         className={`${shell} ring-1 rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 min-h-[440px] lg:min-h-[520px] ${
           index > 0 ? "mt-8" : ""
@@ -144,7 +145,7 @@ function CaseCard({
         </div>
         {visual}
       </article>
-    </Reveal>
+    </SlideIn>
   );
 }
 
@@ -292,7 +293,7 @@ export function CaseStudies() {
   return (
     <section
       id="work"
-      className="bg-ivory"
+      className="bg-ivory overflow-x-clip"
       style={{ padding: "clamp(80px, 9vw, 140px) 0" }}
       aria-labelledby="work-title"
     >

@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, Eyebrow } from "@/components/shared";
+import { Reveal, SlideIn, Eyebrow } from "@/components/shared";
 
 /* ───────────────────────────────────────────
    §6 — PHILOSOPHY (MIDNIGHT SECTION)
@@ -65,30 +65,35 @@ export function Approach() {
             more time back as the goal.
           </p>
         </Reveal>
-        <Reveal delay={0.3}>
-          <div className="flex flex-wrap gap-2.5 mt-16">
-            {[
-              "Understand the process",
-              "Design the fix",
-              "Build in stages",
-              "Maintain and improve",
-            ].map((step, i) => (
-              <span key={step} className="flex items-center gap-2.5">
-                <span className="flex items-center gap-3 px-5 py-3.5 border border-champagne/30 rounded-full text-[12px] text-ivory/90 hover:border-champagne/70 transition-colors">
-                  <span className="text-[11px] text-champagne font-medium">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {step}
+        {/* The four steps slide in from the left one after another, in order. */}
+        <div className="flex flex-wrap gap-2.5 mt-16">
+          {[
+            "Understand the process",
+            "Design the fix",
+            "Build in stages",
+            "Maintain and improve",
+          ].map((step, i) => (
+            <SlideIn
+              key={step}
+              from="left"
+              distance={56}
+              delay={i * 0.14}
+              className="flex items-center gap-2.5"
+            >
+              <span className="flex items-center gap-3 px-5 py-3.5 border border-champagne/30 rounded-full text-[12px] text-ivory/90 hover:border-champagne/70 transition-colors">
+                <span className="text-[11px] text-champagne font-medium">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                {i < 3 && (
-                  <span className="text-champagne/70 text-[13px] hidden sm:inline">
-                    →
-                  </span>
-                )}
+                {step}
               </span>
-            ))}
-          </div>
-        </Reveal>
+              {i < 3 && (
+                <span className="text-champagne/70 text-[13px] hidden sm:inline">
+                  →
+                </span>
+              )}
+            </SlideIn>
+          ))}
+        </div>
       </div>
     </section>
   );
