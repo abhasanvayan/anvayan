@@ -53,7 +53,7 @@ function VideoTestimonial() {
         </span>
         <span className="min-w-0">
           <span className="block text-[15px] font-medium text-midnight">
-            Watch {name}&apos;s story
+            Watch {name}&apos;s experience working with us
           </span>
           <span className="block text-[12px] text-muted">
             {duration} &middot; {detail}
