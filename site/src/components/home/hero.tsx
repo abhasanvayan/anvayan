@@ -398,19 +398,9 @@ export function Hero() {
           <p className="tracking-[0.02em]">
             Free, 15 minutes. If we can&apos;t help, we&apos;ll say so.
           </p>
-          <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span
-              className="text-gold-ink tracking-[0.18em]"
-              role="img"
-              aria-label="5 out of 5 stars"
-            >
-              ★★★★★
-            </span>
-            <span>
-              5.0 from 4 client reviews. Clients in{" "}
-              {INDUSTRIES.slice(0, -1).join(", ").toLowerCase()} and{" "}
-              {INDUSTRIES[INDUSTRIES.length - 1].toLowerCase()}.
-            </span>
+          <p>
+            Clients across {INDUSTRIES.slice(0, -1).join(", ").toLowerCase()}{" "}
+            and {INDUSTRIES[INDUSTRIES.length - 1].toLowerCase()}.
           </p>
         </motion.div>
       </div>
