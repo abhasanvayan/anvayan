@@ -216,20 +216,24 @@ export function Header() {
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-ivory/90 backdrop-blur-md shadow-[0_1px_3px_rgba(24,33,57,0.04)]"
-          : "bg-transparent"
-      }`}
-    >
+    <header className="fixed top-0 left-0 right-0 z-50">
+      {/* The frosted background is its own layer BEHIND the content, not a
+          style on the header itself. iPhone Safari can stall animations that
+          sit inside a backdrop-filter element, and the logo's spinning A is
+          inside the header. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 bg-ivory/90 backdrop-blur-md shadow-[0_1px_3px_rgba(24,33,57,0.04)] transition-opacity duration-500 ${
+          scrolled ? "opacity-100" : "opacity-0"
+        }`}
+      />
       {scrolled && (
         <span
           aria-hidden="true"
           className="gold-hairline absolute bottom-0 left-0 right-0 opacity-70"
         />
       )}
-      <div className="container-wide flex items-center justify-between h-[76px] md:h-[88px]">
+      <div className="container-wide relative flex items-center justify-between h-[76px] md:h-[88px]">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
           <BrandMark className="w-8 h-8 text-midnight" />

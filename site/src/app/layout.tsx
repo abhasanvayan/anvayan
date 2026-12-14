@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion-provider";
@@ -71,6 +71,11 @@ const dmSans = localFont({
 const SITE_TITLE = `Anvayan | ${POSITIONING_LABEL}`;
 const SITE_DESCRIPTION =
   "Anvayan is an AI growth partner. We build AI systems that bring in more leads and revenue and give your team its time back, then stay on to keep improving them.";
+
+/* Tints the phone browser bar to match the page (warm ivory) */
+export const viewport: Viewport = {
+  themeColor: "#F7F5F0",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
