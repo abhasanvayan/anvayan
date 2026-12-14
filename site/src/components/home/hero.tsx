@@ -13,18 +13,17 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowUpRight, Eyebrow, PrimaryCta } from "@/components/shared";
-import { POSITIONING_LABEL } from "@/lib/site";
 import { INDUSTRIES } from "@/lib/clients";
 
 /* ───────────────────────────────────────────
    HERO DYNAMIC ELEMENT
-   Four animation styles and two keyword sets.
-   While we decide, add ?options to the address to get a picker, or set
-   them directly: /?hero=typewriter&words=jobs
-   Once chosen, set DEFAULT_STYLE / DEFAULT_WORDS and delete the picker.
+   Four animation styles and three keyword sets. "outcomes" is the live one
+   (Dec 2026: the hero sells what any business wants, not the method).
+   Add ?options to the address to get a picker, or set them directly:
+   /?hero=typewriter&words=segments
    ─────────────────────────────────────────── */
 export type HeroStyle = "typewriter" | "highlight" | "roll" | "fade";
-export type WordSetKey = "segments" | "jobs";
+export type WordSetKey = "outcomes" | "segments" | "jobs";
 
 const STYLES: { key: HeroStyle; label: string }[] = [
   { key: "typewriter", label: "Typewriter" },
@@ -37,6 +36,13 @@ const WORD_SETS: Record<
   WordSetKey,
   { label: string; lead: string; words: string[]; accessible: string }
 > = {
+  outcomes: {
+    label: "What you get",
+    lead: "Your AI growth partner for",
+    words: ["more leads", "more revenue", "more time back", "less admin"],
+    accessible:
+      "Your AI growth partner for more leads, more revenue, more time back and less admin.",
+  },
   segments: {
     label: "Who we work with",
     lead: "Automation for",
@@ -64,7 +70,7 @@ const WORD_SETS: Record<
 };
 
 export const DEFAULT_STYLE: HeroStyle = "highlight";
-export const DEFAULT_WORDS: WordSetKey = "segments";
+export const DEFAULT_WORDS: WordSetKey = "outcomes";
 
 /* Read a ?param from the address without a hydration mismatch */
 function subscribe(callback: () => void) {
@@ -301,7 +307,9 @@ export function Hero() {
     ? (styleParam as HeroStyle)
     : DEFAULT_STYLE;
   const wordSet: WordSetKey =
-    wordsParam === "segments" || wordsParam === "jobs"
+    wordsParam === "outcomes" ||
+    wordsParam === "segments" ||
+    wordsParam === "jobs"
       ? wordsParam
       : DEFAULT_WORDS;
 
@@ -330,7 +338,7 @@ export function Hero() {
           className="mb-8"
         >
           <Eyebrow tone="gold" align="center">
-            {POSITIONING_LABEL}
+            AI for sales and operations
           </Eyebrow>
         </motion.div>
 
@@ -339,8 +347,8 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display font-normal text-midnight leading-[0.98] tracking-[-0.035em] mx-auto max-w-[1040px]"
-          style={{ fontSize: "clamp(2.5rem, 8vw, 7rem)" }}
+          className="font-display font-normal text-midnight leading-[0.98] tracking-[-0.035em] mx-auto max-w-[1040px] text-balance"
+          style={{ fontSize: "clamp(2.4rem, 6.4vw, 5.8rem)" }}
         >
           <HeroHeadline
             style={style}
@@ -355,9 +363,9 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.55 }}
           className="text-[17px] md:text-[18px] text-muted leading-[1.7] text-balance max-w-[620px] mx-auto mt-8 tracking-[-0.01em]"
         >
-          Your team spends too much of the day chasing leads and updating
-          records. We build the automation that handles it, inside the tools
-          you already pay for.
+          We build AI systems that follow up with your leads and handle the
+          admin behind them, so you win more work and your team gets its time
+          back. We stay on afterwards to keep improving them.
         </motion.p>
 
         <motion.div
@@ -383,7 +391,7 @@ export function Hero() {
           className="mt-8 flex flex-col items-center gap-2 text-[12px] text-muted"
         >
           <p className="tracking-[0.02em]">
-            Free, 15 minutes. If automation won&apos;t help, we&apos;ll say so.
+            Free, 15 minutes. If we can&apos;t help, we&apos;ll say so.
           </p>
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <span

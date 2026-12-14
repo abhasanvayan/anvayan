@@ -46,7 +46,7 @@ public/brand/             # Logo master files (SVG + 1024px PNG): -midnight (lig
 ## Design System
 - **Palette**: Midnight #182139, Midnight Deep #101827, Champagne #C0A46E, Gold Ink #8A6A34, Warm Ivory #F7F5F0, Soft Grey #DDDCD9, Mist #EEECE7, Muted #5F6A7D (darkened from #667085 for WCAG AA contrast)
 - **Typography**: Instrument Serif (display, `--font-display`) + DM Sans (body, `--font-body`)
-- **Hero heading**: `clamp(2.5rem, 8vw, 7rem)` (min lowered from 3rem so the rotating word doesn't reflow the headline on 360-430px phones), line-height 0.98, letter-spacing -0.035em
+- **Hero heading**: `clamp(2.4rem, 6.4vw, 5.8rem)`, line-height 0.98, letter-spacing -0.035em, `text-balance`. Line 1 is static ("Your AI growth partner for"), line 2 rotates through outcomes.
 - **Container**: max-width 1280px (`container-wide`), reading width 760px (`container-reading`)
 - **Motion**: "Quietly alive" — scroll-triggered reveals via framer-motion `useInView`, rotating words in hero, shimmer effects on accents
 
@@ -98,7 +98,9 @@ Source of truth: Abhas's "anti-AI writing style" voice guide (Nov 2026). Spirit 
 - Product names are proper nouns, so they stay in title case (the voice lint will flag this; that is expected).
 
 ## Hero dynamic element
-- src/components/home/hero.tsx has 4 styles (typewriter, highlight, roll, fade) and 2 word sets (segments, jobs). Default: highlight + segments. Add ?options to the address for a live picker, or ?hero=roll&words=jobs. When Abhas decides, set DEFAULT_STYLE / DEFAULT_WORDS and delete the picker.
+- Positioning (Dec 2026, owner instruction after comparing with leftclick.ai): the hero sells what any business wants (leads, revenue, time back), not the method. H1 is "Your AI growth partner for [more leads | more revenue | more time back | less admin]." Eyebrow "AI for sales and operations". Sub names the two outcomes plainly, then the stay-on model. Trust line "If we can't help, we'll say so."
+- The revenue wording is the aim of the partnership, never a number or a promise. Do not add revenue figures, "20+ industries" or similar to the hero without Abhas's say-so.
+- src/components/home/hero.tsx has 4 styles (typewriter, highlight, roll, fade) and 3 word sets (outcomes, segments, jobs). Default: highlight + outcomes. segments ("Automation for contractors...") and jobs ("Automation that answers enquiries...") were the old defaults and are kept only for the ?options picker or ?words=segments. Add ?options for a live picker. Delete the picker and the unused sets when Abhas confirms.
 
 ## Gold (champagne) usage
 - Lines, rules, rings and icons: champagne (#C0A46E). Text on light backgrounds: gold-ink (#8A6A34) only. Text on dark: champagne.

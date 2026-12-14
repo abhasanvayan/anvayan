@@ -70,7 +70,7 @@ const dmSans = localFont({
 
 const SITE_TITLE = `Anvayan | ${POSITIONING_LABEL}`;
 const SITE_DESCRIPTION =
-  "An AI growth partner for recruitment firms and service businesses. We build the automation. Then we stay on to maintain and improve it.";
+  "Anvayan is an AI growth partner. We build AI systems that bring in more leads and revenue and give your team its time back, then stay on to keep improving them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
