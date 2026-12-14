@@ -119,7 +119,7 @@ export const TESTIMONIAL_VIDEO = {
   avatar: "/testimonials/jon-avatar.jpg",
   name: "Jon",
   // Owner's description (4 Nov 2026). Company name still to come.
-  detail: "Owns a car garage CRM automation business",
+  detail: "Owns a car garage chain",
   duration: "2 min",
 };
 
