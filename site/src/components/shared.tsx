@@ -279,7 +279,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-[12px] text-ivory/55 mt-4 max-w-[280px]">
-              Automation that does the chasing.
+              Your AI growth partner for more revenue and more time back.
             </p>
           </div>
           <nav className="flex flex-wrap gap-6 md:gap-9 text-[12px] text-ivory/60">

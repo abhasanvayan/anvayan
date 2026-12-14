@@ -97,6 +97,12 @@ Source of truth: Abhas's "anti-AI writing style" voice guide (Nov 2026). Spirit 
 - Decks contain USD setup prices (recruitment $1,900/$2,900/$3,900; enquiry $1,200/$2,750/$3,900). Prices are deliberately NOT on the site. Deck language is careful: targets are targets, results depend on the team. Keep that register; never state a target as a result.
 - Product names are proper nouns, so they stay in title case (the voice lint will flag this; that is expected).
 
+## Copy below the hero (Dec 2026, aligned to the new opening)
+- Every section after the hero now echoes the same outcomes (leads, revenue, time back). Footer tagline: "Your AI growth partner for more revenue and more time back." Final CTA: "Tell us what you want more of." Contact H1: "Let's talk about where you want to grow." Approach copy talks about leads going cold and where the team's time goes.
+- Each product card carries a small "Goal: ..." chip (`goal` in PRODUCTS, clients.ts): more time back / more enquiries booked as jobs / more placements and clients. These are goals, never results. Keep that wording.
+- "Automation" is no longer used in visible copy except the review quote in clients.ts (word for word, do not edit) and the old ?words=segments / jobs hero sets.
+- Still to do when approved: the share image (opengraph-image.png, twitter-image.png) still says "Automation that does the chasing."
+
 ## Hero dynamic element
 - Positioning (Dec 2026, owner instruction after comparing with leftclick.ai): the hero sells what any business wants (leads, revenue, time back), not the method. H1 is "Your AI growth partner for [more leads | more revenue | more time back | less admin]." Eyebrow "AI for sales and operations". Sub names the two outcomes plainly, then the stay-on model. Trust line "If we can't help, we'll say so."
 - The revenue wording is the aim of the partnership, never a number or a promise. Do not add revenue figures, "20+ industries" or similar to the hero without Abhas's say-so.

@@ -28,18 +28,18 @@ export function FinalCTA() {
                 className="font-display leading-[1.05] tracking-[-0.035em]"
                 style={{ fontSize: "clamp(3rem, 5.9vw, 5.25rem)" }}
               >
-                Tell us what&apos;s
+                Tell us what you
                 <br />
-                eating <em className="not-italic text-gold-ink">your week.</em>
+                want <em className="not-italic text-gold-ink">more of.</em>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.2} direction="right">
             <div>
               <p className="text-[17px] text-muted leading-[1.75] mb-8">
-                Book 15 minutes and talk us through it. If automation will
-                help, we&apos;ll say how. If it won&apos;t, we&apos;ll say that
-                too.
+                Book 15 minutes. Tell us where you want more leads or more
+                time back, and we&apos;ll say how we&apos;d help. If we
+                can&apos;t, we&apos;ll say that too.
               </p>
               <PrimaryCta size="lg">Book a free call</PrimaryCta>
             </div>

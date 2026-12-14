@@ -197,6 +197,8 @@ export const FOUNDERS = [
 export type Product = {
   name: string;
   audience: string;
+  // The result the system aims for. A goal, never a promised result.
+  goal: string;
   promise: string;
   body: string;
   included: string[];
@@ -211,6 +213,7 @@ export const PRODUCTS: Product[] = [
   {
     name: "Claude Operating System",
     audience: "For businesses",
+    goal: "more time back",
     promise: "Your back office, run by Claude.",
     body: "Scheduled routines, custom Claude skills and connected tools take over the admin your team does by hand.",
     included: [
@@ -225,6 +228,7 @@ export const PRODUCTS: Product[] = [
   {
     name: "Enquiry-to-Job Engine",
     audience: "For trades and service businesses",
+    goal: "more enquiries booked as jobs",
     promise: "Every enquiry gets a fast reply, then a follow-up until it books.",
     body: "Your lead sources feed one record. A reply goes out in seconds and the right person gets the next action.",
     included: [
@@ -239,6 +243,7 @@ export const PRODUCTS: Product[] = [
   {
     name: "Recruitment Growth Systems",
     audience: "For recruitment firms",
+    goal: "more placements and clients",
     promise: "Shortlists for your candidates. Introductions for your clients.",
     body: "A recruiter's brief becomes a review-ready shortlist. A hiring signal becomes a drafted introduction to the right decision-maker.",
     included: [

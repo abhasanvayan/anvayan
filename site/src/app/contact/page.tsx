@@ -32,16 +32,16 @@ export default function ContactPage() {
                 className="font-display font-normal text-midnight leading-[0.98] tracking-[-0.035em] max-w-[720px]"
                 style={{ fontSize: "clamp(2.2rem, 5.5vw, 4.2rem)" }}
               >
-                Let&rsquo;s talk about what&rsquo;s{" "}
+                Let&rsquo;s talk about{" "}
                 <em className="not-italic text-gold-ink">
-                  slowing your team down.
+                  where you want to grow.
                 </em>
               </h1>
             </Reveal>
             <Reveal delay={0.2}>
               <p className="text-[15px] md:text-[17px] text-muted leading-relaxed mt-6 max-w-[560px]">
-                Book a free 15-minute call. Tell us where work gets stuck and
-                we&rsquo;ll say whether automation would help.
+                Book a free 15-minute call. Tell us where you want more leads
+                or more time back, and we&rsquo;ll say whether we can help.
               </p>
             </Reveal>
           </div>

@@ -54,14 +54,15 @@ export function Approach() {
         </Reveal>
         <Reveal delay={0.2}>
           <p className="text-ivory/70 text-[17px] leading-[1.8] max-w-[600px] mt-8">
-            First we watch how work moves through your business and where it
-            gets stuck. Then we build the fix in small stages and stay close
+            First we look at where your leads go cold and where your team&apos;s
+            time goes. Then we build the fix in small stages and stay close
             while it beds in.
           </p>
           <p className="text-ivory/70 text-[17px] leading-[1.8] max-w-[600px] mt-5">
             After launch we&apos;re still around as your{" "}
             <span className="text-champagne">AI growth partner</span>. We
-            maintain what we built and keep improving it.
+            maintain what we built and keep improving it, with more leads and
+            more time back as the goal.
           </p>
         </Reveal>
         <Reveal delay={0.3}>

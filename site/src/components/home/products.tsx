@@ -36,8 +36,9 @@ export function Products() {
           </div>
           <Reveal delay={0.15} direction="right">
             <p className="text-[16px] text-muted leading-[1.75] text-balance lg:max-w-[430px] lg:ml-auto lg:self-end">
-              Each one is built around how your business already works. Your
-              team runs it, and we stay on to maintain and improve it.
+              Each one is built around how your business already works and
+              aimed at one result. Your team runs it, and we stay on to
+              maintain and improve it.
             </p>
           </Reveal>
         </div>
@@ -65,6 +66,9 @@ export function Products() {
                 <h3 className="mt-8 font-display text-[clamp(1.9rem,2.6vw,2.2rem)] leading-[1.08] tracking-[-0.03em]">
                   {product.name}
                 </h3>
+                <p className="mt-4 inline-flex w-fit rounded-full border border-champagne/60 px-3 py-1 text-[11px] tracking-[0.04em] text-gold-ink">
+                  Goal: {product.goal}
+                </p>
                 <p className="mt-4 font-display text-[22px] leading-[1.25] tracking-[-0.02em] text-gold-ink">
                   {product.promise}
                 </p>
