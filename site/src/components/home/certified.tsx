@@ -6,8 +6,9 @@ import { ClaudeMark, GoogleMark, OpenAIMark } from "@/components/brand-logos";
 
 /* ───────────────────────────────────────────
    CERTIFIED
-   Sits right under the founders. One framed card: the claim in the owner's
-   own words (the team is certified by Claude, Google and ChatGPT), then the
+   Sits right under the founders. One framed card: a short lead-in ("Our team
+   is certified by", owner instruction: the logos say the rest, so the names
+   are not repeated in the heading and there is no ownership line), then the
    three official marks, each with its name. No certificate titles or dates
    are shown because none were supplied; do not add any without them.
    The three tiles converge: left, rising, right (SlideIn, plays even with
@@ -52,8 +53,7 @@ export function Certified() {
               style={{ fontSize: "clamp(1.9rem, 3.4vw, 2.8rem)" }}
             >
               Our team is{" "}
-              <em className="not-italic text-gold-ink">certified</em> by Claude,
-              Google and ChatGPT.
+              <em className="not-italic text-gold-ink">certified</em> by
             </h2>
 
             <div className="mt-8 grid grid-cols-3 gap-3 sm:mt-10 sm:gap-5">
@@ -73,10 +73,6 @@ export function Certified() {
                 </SlideIn>
               ))}
             </div>
-
-            <p className="mt-6 text-[11px] leading-snug text-muted">
-              Names and logos belong to Anthropic, Google and OpenAI.
-            </p>
           </div>
         </Reveal>
       </div>
