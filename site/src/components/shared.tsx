@@ -81,26 +81,17 @@ export function BrandMark({ className = "w-8 h-8" }: { className?: string }) {
    "ANVAYAN" in the display serif, all caps, a little heavier than the font's
    single regular weight (a 0.55px outline in the text colour thickens the
    strokes evenly, so there is no second font to load). The middle A (the
-   4th of 7 letters) is champagne gold and 20% larger. leading-none on it
-   keeps the larger letter from growing the line, so the header height holds.
+   4th of 7 letters) is champagne gold, 20% larger and spins continuously
+   (.logo-a-spin in globals.css). leading-none on it keeps the larger letter
+   from growing the line, so the header height holds.
    ─────────────────────────────────────────── */
-export function Wordmark({
-  className = "",
-  spin = false,
-}: {
-  className?: string;
-  /* The gold A flips every few seconds (see .logo-a-spin in globals.css).
-     Header only, so the footer's copy stays still when both are on screen. */
-  spin?: boolean;
-}) {
+export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span
       className={`font-display text-[22px] uppercase tracking-[0.14em] [-webkit-text-stroke:0.55px_currentColor] ${className}`}
     >
       Anv
-      <span
-        className={`text-[1.2em] leading-none text-champagne ${spin ? "logo-a-spin" : ""}`}
-      >
+      <span className="logo-a-spin text-[1.2em] leading-none text-champagne">
         a
       </span>
       yan
@@ -233,7 +224,7 @@ export function Header() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
           <BrandMark className="w-8 h-8 text-midnight" />
-          <Wordmark className="text-midnight" spin />
+          <Wordmark className="text-midnight" />
         </Link>
 
         {/* Desktop nav */}

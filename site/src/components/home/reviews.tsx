@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { motion, useInView } from "framer-motion";
 import { Reveal, Eyebrow } from "@/components/shared";
 import { REVIEWS, TESTIMONIAL_VIDEO, type Review } from "@/lib/clients";
 
@@ -98,9 +99,42 @@ function VideoTestimonial() {
   );
 }
 
+/* Each card flips up from its bottom edge as it scrolls into view, one after
+   the other. Cards start laid back (rotateX) and a little low, with a deep
+   perspective so the turn reads as a card standing up. For visitors who prefer
+   reduced motion the site-wide MotionConfig drops the transforms and leaves
+   a plain fade. */
+function FlipIn({
+  children,
+  index,
+}: {
+  children: React.ReactNode;
+  index: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const hidden = { opacity: 0, y: 64, rotateX: -36, scale: 0.97 };
+  return (
+    <motion.div
+      ref={ref}
+      initial={hidden}
+      animate={inView ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : hidden}
+      transition={{
+        duration: 1,
+        delay: 0.1 + index * 0.16,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      style={{ transformPerspective: 1600, transformOrigin: "50% 100%" }}
+      className="h-full"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 function ReviewCard({ review }: { review: Review }) {
   return (
-    <figure className="h-full bg-white rounded-xl p-8 ring-1 ring-champagne/40 flex flex-col justify-between gap-7">
+    <figure className="h-full bg-white rounded-xl p-8 ring-1 ring-champagne/40 flex flex-col justify-between gap-7 transition-[transform,box-shadow] duration-500 ease-out motion-safe:hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(16,24,39,0.10)]">
       <div>
         <p
           aria-hidden="true"
@@ -138,7 +172,7 @@ export function Reviews() {
   return (
     <section
       id="reviews"
-      className="bg-mist"
+      className="bg-mist overflow-x-clip"
       style={{ padding: "clamp(80px, 9vw, 140px) 0" }}
       aria-labelledby="reviews-title"
     >
@@ -167,9 +201,9 @@ export function Reviews() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {REVIEWS.map((review, i) => (
-            <Reveal key={review.quote} delay={0.1 + i * 0.1} className="h-full">
+            <FlipIn key={review.quote} index={i}>
               <ReviewCard review={review} />
-            </Reveal>
+            </FlipIn>
           ))}
         </div>
       </div>

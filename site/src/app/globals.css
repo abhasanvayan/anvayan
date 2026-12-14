@@ -139,19 +139,22 @@ body {
   to { transform: translateX(-50%); }
 }
 
-/* Logo: the gold A in the wordmark flips once around its vertical axis every
-   6 seconds (1.5s of motion, then a rest). The A is symmetrical, so the flip
-   never shows a mirrored letter. letter-spacing is moved to a margin so the
-   spin axis sits in the middle of the glyph, not in the gap after it. */
-@keyframes logo-flip {
-  0%, 75% { transform: perspective(240px) rotateY(0deg); }
-  100% { transform: perspective(240px) rotateY(360deg); }
+/* Logo: the gold A in the wordmark spins around its vertical axis, one full
+   turn every 5 seconds at a constant speed. 0 and 360 degrees look identical,
+   so the loop has no seam. The A is symmetrical, so the back of the turn never
+   shows a mirrored letter. letter-spacing is moved to a margin so the spin axis
+   sits in the middle of the glyph, not in the gap after it. Header and footer
+   copies start together, so they turn in step. */
+@keyframes logo-spin {
+  from { transform: perspective(240px) rotateY(0deg); }
+  to { transform: perspective(240px) rotateY(360deg); }
 }
 .logo-a-spin {
   display: inline-block;
   letter-spacing: 0;
   margin-right: 0.117em;
-  animation: logo-flip 6s cubic-bezier(0.6, 0, 0.25, 1) infinite;
+  will-change: transform;
+  animation: logo-spin 5s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
