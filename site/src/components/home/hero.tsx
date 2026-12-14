@@ -222,18 +222,23 @@ function HeroHeadline({
     <>
       <span className="sr-only">{set.accessible}</span>
       <span aria-hidden="true">
-        {set.lead}
-        <br />
-        {style === "typewriter" ? (
-          <Typewriter key={wordSet} words={set.words} active={animate} />
-        ) : (
-          <StackedWords
-            key={`${wordSet}-${style}`}
-            words={set.words}
-            variant={style}
-            activeIndex={index}
-          />
-        )}
+        {/* Line 1 sits above line 2 so the tails of g and p (growth, partner)
+            are never painted over by the gold highlight box below them. */}
+        <span className="relative z-10 block">{set.lead}</span>
+        {/* The gap keeps those tails clear of the box. It scales with the
+            headline size, so it holds from phones to wide desktops. */}
+        <span className="block mt-[0.16em]">
+          {style === "typewriter" ? (
+            <Typewriter key={wordSet} words={set.words} active={animate} />
+          ) : (
+            <StackedWords
+              key={`${wordSet}-${style}`}
+              words={set.words}
+              variant={style}
+              activeIndex={index}
+            />
+          )}
+        </span>
       </span>
     </>
   );
